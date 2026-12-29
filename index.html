@@ -1,60 +1,145 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-time="day">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Pocket Eden</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: linear-gradient(#112d38, #20555e);
-            color: white;
-            font-family: sans-serif;
-            display: grid;
-            place-items: center;
-            text-align: center;
-        }
-        main {
-            padding: 24px;
-        }
-        h1 {
-            font-size: 42px;
-        }
-        p {
-            line-height: 2;
-            color: #d9eee9;
-        }
-        .status {
-            display: inline-block;
-            border: 1px solid #82bba9;
-            border-radius: 30px;
-            padding: 12px 32px;
-            color: #a8dfcc;
-        }
-        footer {
-            margin-top: 60px;
-            font-size: 12px;
-            opacity: 0.6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Eden</title>
+<meta name="description" content="話しかけてもいい。ただ、眺めているだけでもいい。南の島で暮らすソフィアと過ごす、iPhone向けのアプリです。">
+<style>
+:root{
+  --ink:#17343b; --soft:#4d6a6d; --sand:#fbf5e8; --line:#d9cfb8; --coral:#d9573a;
+  --round:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--round);line-height:1.95;font-size:16px}
+img{display:block;max-width:100%}
+.nb{display:inline-block}
+
+/* はじめの画面：見ている人の時刻で海が変わる */
+.sea{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;color:#fff;display:flex;flex-direction:column;background:#0f3b4a}
+.sea picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.sea picture img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+[data-time=day] .p-day,[data-time=eve] .p-eve,[data-time=night] .p-night{opacity:1}
+.sea::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,62,112,.30),rgba(0,62,112,.06) 40%,rgba(8,40,54,0) 60%,rgba(8,40,54,.66))}
+[data-time=eve] .sea::after{background:linear-gradient(rgba(70,24,60,.44),rgba(70,24,60,0) 48%,rgba(60,20,30,0) 56%,rgba(52,18,34,.74))}
+.sea>*:not(picture):not(noscript){position:relative;z-index:1}
+.logo{width:min(74vw,430px);height:auto;margin:clamp(44px,9vh,92px) auto 0;filter:drop-shadow(0 2px 14px rgba(6,40,60,.35))}
+.sea h1{margin:0}
+.lead{margin:10px 0 0;text-align:center;font-size:clamp(16px,2.1vw,20px);letter-spacing:.06em;text-shadow:0 1px 10px rgba(6,30,50,.55)}
+.foot{margin-top:auto;padding:0 24px calc(30px + env(safe-area-inset-bottom));text-align:center;text-shadow:0 1px 10px rgba(6,24,40,.7)}
+.now{margin:0 0 12px;font-size:15px}
+.soon{display:inline-block;margin:0;padding:9px 26px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);text-shadow:none;font-size:15px}
+.hours{display:flex;justify-content:center;gap:4px;margin:16px 0 0}
+.hours button{min-width:64px;min-height:44px;border:0;background:none;color:#fff;font:inherit;font-size:14px;opacity:.8;cursor:pointer;text-shadow:inherit}
+.hours button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.hours button:focus-visible,a:focus-visible{outline:3px solid #ffd98a;outline-offset:2px;border-radius:6px}
+
+/* ことば */
+.words{max-width:620px;margin:0 auto;padding:clamp(72px,12vw,128px) 28px;font-size:clamp(19px,2.6vw,24px);line-height:2.2;text-align:center}
+.words p{margin:0}
+
+/* 島の一日：下へ読むほど日が暮れる */
+.day{background:#e6f3ee}
+.day h2{margin:0;background:linear-gradient(#fbf5e8,#e6f3ee);padding:clamp(40px,7vw,72px) 28px 8px;text-align:center;font-weight:600;font-size:clamp(23px,3.4vw,32px);letter-spacing:.04em}
+.hour{padding:clamp(28px,4.5vw,52px) max(20px,calc(50% - 490px));display:grid;gap:18px}
+.h1{background:linear-gradient(#e6f3ee,#d3ecea)}.h2{background:linear-gradient(#d3ecea,#ffe0b8)}.h3{background:linear-gradient(#ffe0b8,#f3a983)}
+.h4{padding-top:clamp(190px,24vw,280px);padding-bottom:clamp(80px,12vw,140px);background:linear-gradient(#f3a983 0,#c0706f 60px,#4a3a66 130px,#13203f 200px)}
+.hour img{width:100%;height:auto;border-radius:14px}
+.hour time{display:block;font-size:clamp(30px,5vw,44px);line-height:1.2;letter-spacing:.02em}
+.hour p{margin:8px 0 0;max-width:26em;word-break:auto-phrase}
+.late{color:#fff}
+@media(min-width:760px){
+  .hour{grid-template-columns:1.75fr 1fr;align-items:end;gap:36px}
+  .hour:nth-of-type(even){grid-template-columns:1fr 1.75fr}
+  .hour:nth-of-type(even) img{order:2}
+}
+
+/* はじめる前に */
+.facts{background:#13203f;color:#eaf0f4;padding:0 28px clamp(72px,10vw,110px)}
+.facts dl{max-width:680px;margin:0 auto}
+.facts h2{max-width:680px;margin:0 auto 18px;font-weight:600;font-size:22px}
+.facts div{display:grid;gap:2px;padding:18px 0;border-top:1px solid rgba(234,240,244,.22)}
+.facts dt{color:#f2c98c}
+.facts dd{margin:0}
+@media(min-width:620px){.facts div{grid-template-columns:9em 1fr}}
+footer{background:#0d1730;color:#c3ced8;padding:30px 28px calc(36px + env(safe-area-inset-bottom));text-align:center;font-size:14px}
+footer a{color:#fff;display:inline-block;padding:9px 12px;text-underline-offset:4px}
+footer p{margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.sea picture{transition:none}}
+</style>
 </head>
 <body>
-    <main>
-        <h1>Pocket Eden</h1>
-        <p>あなたのポケットに、小さな楽園を。</p>
+<header class="sea">
+  <picture class="p-day" data-sea="day" aria-label="昼の海と桟橋" role="img"></picture>
+  <picture class="p-eve" data-sea="eve" aria-label="夕焼けの海と桟橋" role="img"></picture>
+  <picture class="p-night" data-sea="night" aria-label="月と星の出た海と桟橋" role="img"></picture>
+  <noscript><picture class="p-day"><source media="(orientation:portrait)" srcset="images/tall-day.jpg"><img src="images/sea-day.jpg" alt="昼の海と桟橋"></picture></noscript>
+  <h1><img class="logo" src="images/title.png" width="924" height="310" alt="Pocket Eden"></h1>
+  <p class="lead">あなたのポケットに、<span class="nb">小さな楽園を。</span></p>
+  <div class="foot">
+    <p class="now" id="now" aria-live="polite">島は、昼です。</p>
+    <p class="soon">Coming Soon　iOS / 開発中</p>
+    <div class="hours" role="group" aria-label="島の時間">
+      <button type="button" data-set="day">昼</button><button type="button" data-set="eve">夕方</button><button type="button" data-set="night">夜</button>
+    </div>
+  </div>
+</header>
 
-        <p>
-            話しかけてもいい。<br>
-            ただ、眺めているだけでもいい。<br>
-            ソフィアは今日も、この島で暮らしています。
-        </p>
+<section class="words">
+  <p>話しかけてもいい。</p>
+  <p>ただ、<span class="nb">眺めているだけでもいい。</span></p>
+  <p>ソフィアは今日も、<span class="nb">この島で暮らしています。</span></p>
+</section>
 
-        <div class="status">Coming Soon</div>
-        <p>iOS / 開発中</p>
+<main class="day">
+  <h2>ソフィアの一日</h2>
+  <article class="hour h1">
+    <img src="images/day-reading.jpg" width="1100" height="687" loading="lazy" alt="ソファで本を読むソフィア">
+    <div><time>10:00</time><p>ソファで本の続きを読んでいます。</p></div>
+  </article>
+  <article class="hour h2">
+    <img src="images/day-soda.jpg" width="1100" height="687" loading="lazy" alt="パラソルの下でクリームソーダを飲むソフィア">
+    <div><time>15:30</time><p>パラソルの下でクリームソーダ。<span class="nb">となりの席は、</span><span class="nb">あなたの席です。</span></p></div>
+  </article>
+  <article class="hour h3">
+    <img src="images/day-sunset.jpg" width="1000" height="562" loading="lazy" alt="夕焼けの浜から見た家とハンモック">
+    <div><time>17:40</time><p>浜も家も、夕焼けの色になります。</p></div>
+  </article>
+  <article class="hour h4 late">
+    <img src="images/day-stars.jpg" width="1000" height="562" loading="lazy" alt="星空の下の家とハンモック">
+    <div><time>20:30</time><p>窓の明かりと星空。<span class="nb">今日あったことを、</span><span class="nb">ソフィアに話してみませんか。</span></p></div>
+  </article>
+</main>
 
-        <footer>© 2026 Pocket Eden</footer>
-    </main>
+<section class="facts">
+  <h2>はじめる前に</h2>
+  <dl>
+    <div><dt>対応機種</dt><dd>iPhone（くわしい機種は準備中です）</dd></div>
+    <div><dt>はじめの準備</dt><dd>ソフィアと話すためのデータ、約3GBを受け取ります。Wi-Fiでどうぞ。</dd></div>
+    <div><dt>公開時期</dt><dd>開発中です。決まりしだい、<span class="nb">このページでお知らせします。</span></dd></div>
+  </dl>
+</section>
+<footer>
+  <a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a>
+  <p>© 2026 Pocket Eden</p>
+</footer>
+<script>
+const words={day:'島は、昼です。',eve:'島は、夕方です。',night:'島は、夜です。'};
+const root=document.documentElement,buttons=[...document.querySelectorAll('[data-set]')];
+function load(t){
+  const p=document.querySelector('[data-sea='+t+']');
+  if(!p.firstChild) p.innerHTML='<source media="(orientation:portrait)" srcset="images/tall-'+t+'.jpg"><img src="images/sea-'+t+'.jpg" alt="">';
+}
+function show(t){
+  load(t);root.dataset.time=t;document.getElementById('now').textContent=words[t];
+  document.querySelectorAll('[data-sea]').forEach(p=>p.setAttribute('aria-hidden',p.dataset.sea!==t));
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===t));
+}
+const h=new Date().getHours();
+show(h>=6&&h<16?'day':h>=16&&h<19?'eve':'night');
+buttons.forEach(b=>b.onclick=()=>show(b.dataset.set));
+addEventListener('load',()=>['day','eve','night'].forEach(load));
+</script>
 </body>
 </html>

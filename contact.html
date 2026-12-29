@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お問い合わせ | Pocket Eden</title>
+<meta name="description" content="Pocket Edenの不具合、ご質問、感想をお寄せいただくページです。">
+<style>
+:root{--ink:#17343b;--soft:#4d6a6d;--sand:#fbf5e8;--line:#d9cfb8;--link:#0d6472;
+  --round:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Hiragino Sans","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--round);line-height:1.95;font-size:16px}
+.top{position:relative;height:clamp(150px,24vw,230px);display:grid;place-items:center;background:#2a8fb4 url(images/sea-day.jpg) 50% 34%/cover}
+.top::after{content:"";position:absolute;inset:0;background:rgba(0,54,96,.28)}
+.top a{position:relative;z-index:1;display:block;padding:10px}
+.top img{display:block;width:min(56vw,280px);height:auto;filter:drop-shadow(0 2px 12px rgba(6,40,60,.4))}
+main{max-width:720px;margin:0 auto;padding:clamp(40px,7vw,72px) 24px clamp(64px,10vw,104px)}
+h1{margin:0;font-size:clamp(25px,4.4vw,34px);line-height:1.5;font-weight:600}
+.date{margin:4px 0 0;color:var(--soft);font-size:14px}
+.gist{margin:28px 0 0;font-size:clamp(18px,2.4vw,20px)}
+h2{margin:52px 0 0;padding-top:26px;border-top:1px solid var(--line);font-size:21px;line-height:1.6;font-weight:600}
+h3{margin:22px 0 0;font-size:17px;font-weight:600}
+p,ul,dl{margin:12px 0 0}
+ul{padding-left:1.3em}
+li{margin-top:4px}
+h1,h2{word-break:auto-phrase}
+.nb{white-space:nowrap}
+a{color:var(--link);text-underline-offset:4px}
+a:focus-visible{outline:3px solid #d9573a;outline-offset:2px;border-radius:4px}
+.net div{padding:16px 0;border-top:1px solid var(--line)}
+.net div:first-child{border-top:0;padding-top:6px}
+.net dt{font-weight:600}
+.net dd{margin:2px 0 0}
+.go{margin-top:28px}
+.go a{display:inline-block;padding:14px 34px;border-radius:99px;background:#0d6472;color:#fff;text-decoration:none}
+.go a:hover{background:#0a4f5a}
+.back{margin-top:52px}
+.back a{display:inline-block;padding:10px 0}
+footer{background:#0d1730;color:#c3ced8;padding:30px 28px calc(36px + env(safe-area-inset-bottom));text-align:center;font-size:14px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<header class="top"><a href="./"><img src="images/title.png" width="924" height="310" alt="Pocket Eden のトップへ"></a></header>
+<main>
+  <h1>お問い合わせ</h1>
+  <p class="gist">不具合、ご質問、感想など、お気軽にお寄せください。</p>
+  <p class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6AnAh3Yns5D01qRPX6N2dsR749VD_2m7Ac2zVYUZ0xYSoEg/viewform">お問い合わせフォームを開く</a></p>
+  <p>Googleフォームが開きます。ログインしなくても送れます。</p>
+
+  <h2>送る前に</h2>
+  <ul>
+    <li>不具合のときは、iPhoneの機種と、何をしていたときに起きたかを書いてもらえると助かります。</li>
+    <li>いただいた内容はすべて読みますが、返信できない場合があります。</li>
+    <li>パスワードや住所など、大切な個人情報は書かないでください。</li>
+  </ul>
+  <p>受け取った内容の扱いは、<a href="privacy.html#contact">プライバシーポリシー</a>にまとめています。</p>
+
+  <h2>今すぐ誰かに話を聞いてほしいとき</h2>
+  <p>このフォームでは、すぐにお返事ができません。つらい気持ちのときは、厚生労働省の<a href="https://www.mhlw.go.jp/mamorouyokokoro/">「まもろうよ こころ」</a>から、電話やSNSの相談先を選べます。</p>
+
+  <p class="back"><a href="./">Pocket Eden のトップへ戻る</a></p>
+</main>
+<footer><p>© 2026 Pocket Eden</p></footer>
+</body>
+</html>
